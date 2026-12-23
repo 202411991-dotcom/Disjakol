@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disjakol · Admin Panel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/admin.css?v=red-hover-1" />
+  <link rel="stylesheet" href="css/age-gate.css" />
+</head>
+<body>
+
+  <section class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" aria-describedby="ageGateDescription">
+    <div class="age-gate-card">
+      <p class="age-gate-eyebrow">ADULTS ONLY</p>
+      <h1 id="ageGateTitle">Are you 18 or older?</h1>
+      <p id="ageGateDescription">This website contains adult content. You must be at least 18 years old to enter.</p>
+      <button class="age-gate-enter" id="ageGateEnter" type="button">I am 18 or older — Enter</button>
+      <a class="age-gate-leave" href="https://www.google.com/">Leave this site</a>
+      <p class="age-gate-note">By entering, you confirm you are 18 or older. We remember your choice for this browser session, for up to 24 hours. A cookie is required to continue.</p>
+      <p class="age-gate-error" id="ageGateError" role="alert" hidden>Cookies are required to enter. Enable cookies in your browser and try again.</p>
+    </div>
+  </section>
+
+  <div class="admin-app" id="adminApp">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="disjakol.png" alt="Disjakol logo" />
+        <span>Disjakol Admin</span>
+      </div>
+
+      <nav class="side-nav">
+        <p class="nav-label">Management</p>
+        <a href="#" data-view="submit" class="active"><i class="fas fa-plus-circle"></i> Submit Video</a>
+        <a href="#" data-view="manage"><i class="fas fa-clipboard-list"></i> Manage Videos</a>
+        
+        <p class="nav-label">Navigation</p>
+        <a href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Live Site</a>
+      </nav>
+
+    </aside>
+
+    <!-- Admin Main Content -->
+    <div class="admin-main">
+      <header class="topbar">
+        <h2 id="pageTitle">Submit a New Video</h2>
+        <div class="admin-topbar-actions"><span id="providerHealth" aria-live="polite"></span></div>
+      </header>
+
+      <main class="content">
+        
+        <!-- Submit Form View -->
+        <div id="submitView" class="view-section active-view">
+          <div class="admin-form-wrap">
+            <form id="submitForm">
+              <div class="form-row">
+                <label for="fTitle">Video Title *</label>
+                <input type="text" id="fTitle" placeholder="e.g. Sunset Timelapse 4K" required />
+              </div>
+
+              <div class="form-row">
+                <label for="fDescription">Description</label>
+                <textarea id="fDescription" rows="4" maxlength="10000" placeholder="Describe the video"></textarea>
+              </div>
+
+              <div class="form-row">
+                <label>Upload Video (MP4) *</label>
+                <div class="file-upload-wrapper">
+                  <input type="file" id="fFile" accept=".mp4,video/mp4" required />
+                  <span class="file-hint">MP4 only. Maximum size is set by the server. The original file is sent to both configured providers.</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="categorySelect">Category</label>
+                <select id="categorySelect"><option value="">Uncategorized</option></select>
+              </div>
+
+              <div class="upload-progress-wrap" id="uploadProgressWrap" hidden>
+                <progress id="uploadProgress" max="100" value="0"></progress>
+                <span id="uploadProgressLabel">Preparing upload…</span>
+              </div>
+              <p class="admin-message" id="submitMessage" aria-live="polite"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" id="submitBtn"><i class="fas fa-cloud-upload-alt"></i> Upload to providers</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Manage Videos View -->
+        <div id="manageView" class="view-section">
+          <div class="manage-header">
+            <p class="manage-count" id="manageCount">0 videos total</p>
+            <button class="btn-secondary" id="addCategoryBtn" type="button"><i class="fas fa-plus"></i> Add Category</button>
+            <button class="btn-secondary" id="refreshManageBtn" type="button"><i class="fas fa-sync"></i> Refresh</button>
+          </div>
+          <div class="category-manager" id="categoryManager">
+            <h3>Categories</h3>
+            <div class="category-manager-list" id="categoryList"></div>
+          </div>
+          
+          <div class="manage-list" id="manageList"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/age-gate.js"></script>
+  <script src="js/admin.js?v=local-admin-1"></script>
+</body>
+</html>

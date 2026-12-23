@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disjakol · Explore Videos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css?v=red-hover-1" />
+  <link rel="stylesheet" href="css/age-gate.css" />
+</head>
+<body>
+
+  <section class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" aria-describedby="ageGateDescription">
+    <div class="age-gate-card">
+      <p class="age-gate-eyebrow">ADULTS ONLY</p>
+      <h1 id="ageGateTitle">Are you 18 or older?</h1>
+      <p id="ageGateDescription">This website contains adult content. You must be at least 18 years old to enter.</p>
+      <button class="age-gate-enter" id="ageGateEnter" type="button">I am 18 or older — Enter</button>
+      <a class="age-gate-leave" href="https://www.google.com/">Leave this site</a>
+      <p class="age-gate-note">By entering, you confirm you are 18 or older. We remember your choice for this browser session, for up to 24 hours. A cookie is required to continue.</p>
+      <p class="age-gate-error" id="ageGateError" role="alert" hidden>Cookies are required to enter. Enable cookies in your browser and try again.</p>
+    </div>
+  </section>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="disjakol.png" alt="Disjakol logo" />
+        <span>Disjakol</span>
+      </div>
+
+      <nav class="side-nav" id="navLinks">
+        <a href="#" data-view="home" class="active"><i class="fas fa-house"></i> Home</a>
+        <a href="#" data-view="all"><i class="fas fa-film"></i> All Videos</a>
+        <a href="#" data-view="categories"><i class="fas fa-layer-group"></i> Categories</a>
+
+        <p class="nav-label">DISCOVER</p>
+        <a href="#" data-view="latest"><i class="fas fa-clock"></i> Latest</a>
+        <a href="#" data-view="most-viewed"><i class="fas fa-fire"></i> Most Viewed</a>
+        <a href="#" data-view="longest"><i class="fas fa-hourglass-half"></i> Longest Video</a>
+        <a href="#" data-view="random"><i class="fas fa-shuffle"></i> Random</a>
+        <a href="#" data-view="recently-watched"><i class="fas fa-clock-rotate-left"></i> Recently Watched</a>
+      </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Hide sidebar" aria-controls="sidebar" aria-expanded="true">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <i class="fas fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search videos..." id="searchInput" />
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+          <button class="icon-btn"><i class="fas fa-bell"></i></button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Area -->
+      <main class="content" id="mainContent">
+        <!-- The Hero Banner, Video Grid, and Watch Page are injected here -->
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>&copy; 2026 Disjakol All rights reserved.</p>
+        <nav class="footer-links" aria-label="Site and policy links">
+          <a href="index.html">Home</a>
+          <a href="2257.html">2257</a>
+          <a href="dmca.html">DMCA</a>
+          <a href="terms.html">Terms and Conditions</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/age-gate.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
