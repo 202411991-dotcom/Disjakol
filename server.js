@@ -99,18 +99,27 @@ app.use((error, _req, res, next) => {
 app.use(errorHandler(logger));
 
 const listenOptions = env.NODE_ENV === 'development' ? { port: env.PORT, host: '127.0.0.1' } : { port: env.PORT };
-const server = app.listen(listenOptions, async () => {
-  logger.info({ port: env.PORT, environment: env.NODE_ENV }, 'VideoHub API server listening');
-  try { await redis.ping(); }
-  catch (error) { logger.error({ code: error.code || 'REDIS_UNAVAILABLE' }, 'Redis is unavailable; upload requests cannot be queued'); }
-});
+export { app };
 
-async function shutdown(signal) {
-  logger.info({ signal }, 'Shutting down API server');
-  server.close();
-  await uploadQueue.close();
-  await redis.quit();
-  process.exit(0);
+// Vercel imports the Express app as a function. Only open a listening socket
+// when this file is run directly for local development or a dedicated server.
+const isEntrypoint = process.argv[1]
+  && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isEntrypoint) {
+  const server = app.listen(listenOptions, async () => {
+    logger.info({ port: env.PORT, environment: env.NODE_ENV }, 'VideoHub API server listening');
+    try { await redis.ping(); }
+    catch (error) { logger.error({ code: error.code || 'REDIS_UNAVAILABLE' }, 'Redis is unavailable; upload requests cannot be queued'); }
+  });
+
+  async function shutdown(signal) {
+    logger.info({ signal }, 'Shutting down API server');
+    server.close();
+    await uploadQueue.close();
+    await redis.quit();
+    process.exit(0);
+  }
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
 }
-process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
